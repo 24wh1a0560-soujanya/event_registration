@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registered Users</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Registered Users</h1>
+
+        <div id="usersList"></div>
+
+        <button class="btn back-btn" onclick="window.location='index.html'">
+            Back to Registration
+        </button>
+
+    </div>
+
+    <script>
+
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+
+        let output = "";
+
+        if(users.length === 0){
+
+            output = `
+                <h3 style="text-align:center;color:red;">
+                    No Users Registered Yet
+                </h3>
+            `;
+
+        }
+        else{
+
+            users.forEach((user,index)=>{
+
+                output += `
+
+                <div class="user-card">
+
+                    <h3>User ${index + 1}</h3>
+
+                    <p><strong>Full Name :</strong> ${user.fullname}</p>
+
+                    <p><strong>Email :</strong> ${user.email}</p>
+
+                    <p><strong>Phone :</strong> ${user.phone}</p>
+
+                    <p><strong>Date of Birth :</strong> ${user.dob}</p>
+
+                    <p><strong>Address :</strong> ${user.address}</p>
+
+                </div>
+
+                `;
+
+            });
+
+        }
+
+        document.getElementById("usersList").innerHTML = output;
+
+    </script>
+
+</body>
+
+</html>
